@@ -86,7 +86,7 @@ export function renderCategories(){
 
 /** Hub of pornstar face packs (#pornstars). */
 export function renderPornstars(){
-  const stars = pornstars().slice().sort((a, b) => (b.subs || 0) - (a.subs || 0));
+  const stars = pornstars().toSorted((a, b) => (b.subs || 0) - (a.subs || 0));
   if(!stars.length){
     return emptyState("No pornstars yet. Check back soon.", POPULAR_TAGS.slice(0, 6), { emoji: "⭐" });
   }

@@ -784,6 +784,7 @@ function onDocKeydown(e){
   }
 
   if(e.key === "Enter" && e.target.matches('[data-act="comment-input"]')){
+    if(e.isComposing || e.keyCode === 229) return;
     dispatch(e.target, "keydown", e);
     return;
   }

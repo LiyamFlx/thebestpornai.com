@@ -70,10 +70,8 @@ function toDbVideoId(videoId) {
    a network miss. `_req` stays the old "body or null" helper. */
 async function _reqRaw(path, opts={}){
   if(!_REST || !SUPABASE_KEY) return { ok: false, status: 0, data: null };
-  const ctrl = new AbortController();
-  const t = setTimeout(()=>ctrl.abort(), 6000);
   try {
-    const r = await fetch(_REST + path, { ...opts, headers:{ ..._HEADERS, ...(opts.headers||{}) }, signal: ctrl.signal }).catch(()=>null);
+    const r = await fetch(_REST + path, { ...opts, headers:{ ..._HEADERS, ...(opts.headers||{}) }, signal: AbortSignal.timeout(6000) }).catch(()=>null);
     if(!r) return { ok: false, status: 0, data: null };
     const txt = await r.text().catch(()=>null);
     let data = null;
@@ -81,7 +79,7 @@ async function _reqRaw(path, opts={}){
     return { ok: r.ok, status: r.status, data };
   } catch(_) {
     return { ok: false, status: 0, data: null };
-  } finally { clearTimeout(t); }
+  }
 }
 
 async function _req(path, opts={}){
@@ -93,15 +91,12 @@ async function _req(path, opts={}){
    status 0 means the function itself was unreachable; callers fall back to REST. */
 async function _engage(payload){
   try {
-    const ctrl = new AbortController();
-    const t = setTimeout(() => ctrl.abort(), 8000);
     const r = await fetch("/api/engage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal: ctrl.signal,
+      signal: AbortSignal.timeout(8000),
     }).catch(() => null);
-    clearTimeout(t);
     if (!r) return { ok: false, status: 0, data: null };
     const data = await r.json().catch(() => null);
     return { ok: r.ok && !!(data && data.ok !== false), status: r.status, data };
@@ -118,13 +113,11 @@ async function _engage(payload){
    PostgREST's/Supabase's default row cap. */
 async function _count(path){
   if(!_REST || !SUPABASE_KEY) return 0;
-  const ctrl = new AbortController();
-  const t = setTimeout(()=>ctrl.abort(), 6000);
   try {
     const r = await fetch(_REST + path, {
       method: "HEAD",
       headers: { ..._HEADERS, "Prefer": "count=exact" },
-      signal: ctrl.signal,
+      signal: AbortSignal.timeout(6000),
     }).catch(()=>null);
     if(!r || !r.ok) return 0;
     // Content-Range: "0-24/137" (or "*/137" for a HEAD with no range) — total
@@ -491,16 +484,12 @@ const ShAPI = {
      can legitimately take a while for a large real video. */
   async _uploadApiFetch(pathSuffix, body, { timeoutMs = 90000 } = {}){
     const attempt = async ()=>{
-      const ctrl = new AbortController();
-      const t = setTimeout(()=>ctrl.abort(), timeoutMs);
-      try {
-        return await fetch((this.uploadApiBase||"") + pathSuffix, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-          signal: ctrl.signal,
-        });
-      } finally { clearTimeout(t); }
+      return await fetch((this.uploadApiBase||"") + pathSuffix, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
     };
     try {
       return await attempt();

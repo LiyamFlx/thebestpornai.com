@@ -218,7 +218,7 @@ export function attachPlayerControlsV2(){
     const current = video.playbackRate || 1;
     const next = delta > 0
       ? (SPEEDS.find((r) => r > current) ?? SPEEDS[SPEEDS.length - 1])
-      : (SPEEDS.slice().reverse().find((r) => r < current) ?? SPEEDS[0]);
+      : (SPEEDS.findLast((r) => r < current) ?? SPEEDS[0]);
     changeSpeedV2(next);
     toastMsg(next + "x speed");
   };

@@ -36,7 +36,7 @@ export function commentsFor(v){
    the DOM mid-render raced against the rebuild and reset the selection. */
 export function sortComments(cms){
   const key = m => m.ts || 0;
-  const sorted = [...cms].sort((a,b)=> key(b)-key(a));   // newest first
+  const sorted = cms.toSorted((a,b)=> key(b)-key(a));   // newest first
   return vstate.commentSort==="old" ? sorted.reverse() : sorted;
 }
 

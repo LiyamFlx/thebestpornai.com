@@ -95,16 +95,13 @@ export async function mergeLiveUploads() {
     if (navigator.webdriver || /googlebot|lighthouse|pagespeed|headless|bingbot|yandex|baiduspider/i.test(navigator.userAgent)) return;
   }
   try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 3500);
     const r = await fetch(
       `${REST}/uploads?status=eq.live&select=*&order=published_at.desc&limit=100`,
       {
         headers: { apikey: ANON, Authorization: `Bearer ${ANON}` },
-        signal: controller.signal,
+        signal: AbortSignal.timeout(3500),
       },
     );
-    clearTimeout(timeoutId);
     if (!r.ok) return;
     const rows = await r.json();
     if (!Array.isArray(rows)) return;

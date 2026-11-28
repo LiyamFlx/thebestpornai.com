@@ -35,24 +35,37 @@ if (progressEl) {
 const tocRoot = document.getElementById("blog-toc");
 if (tocRoot) {
   const links = [...tocRoot.querySelectorAll("a[href^='#']")];
-  const map = new Map();
-  for (const a of links) {
-    const id = decodeURIComponent(a.getAttribute("href").slice(1));
-    const el = document.getElementById(id);
-    if (el) map.set(el, a);
-  }
-  if (map.size && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!vis) return;
-        const active = map.get(vis.target);
-        if (!active) return;
-        links.forEach((l) => l.classList.toggle("is-active", l === active));
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 1] }
-    );
-    map.forEach((_, el) => io.observe(el));
+  if (typeof CSS !== "undefined" && CSS.supports("scroll-target-group: auto")) {
+    const syncAriaCurrent = () => {
+      const currentLink = tocRoot.querySelector("a:target-current");
+      links.forEach((l) => l.setAttribute("aria-current", l === currentLink ? "true" : "false"));
+    };
+    syncAriaCurrent();
+    document.addEventListener("scrollend", syncAriaCurrent, { passive: true });
+  } else {
+    const map = new Map();
+    for (const a of links) {
+      const id = decodeURIComponent(a.getAttribute("href").slice(1));
+      const el = document.getElementById(id);
+      if (el) map.set(el, a);
+    }
+    if (map.size && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!vis) return;
+          const active = map.get(vis.target);
+          if (!active) return;
+          links.forEach((l) => {
+            const isCurrent = l === active;
+            l.classList.toggle("is-active", isCurrent);
+            l.setAttribute("aria-current", isCurrent ? "true" : "false");
+          });
+        },
+        { rootMargin: "-20% 0px -65% 0px", threshold: [0, 0.25, 0.5, 1] }
+      );
+      map.forEach((_, el) => io.observe(el));
+    }
   }
 }
 

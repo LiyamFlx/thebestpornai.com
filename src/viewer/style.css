@@ -1908,13 +1908,14 @@ iframe.player{object-fit:contain}
   .sort-menu-item{min-height:44px;padding:10px 14px}
 
   /* ---- Cards (Row vs 2-Up Grid) ---- */
-  .video-list{display:flex;flex-direction:column;gap:18px}
+  .video-list{display:flex;flex-direction:column;align-items:stretch;gap:18px}
   .video-list .card{
+    width:100%;
     background:transparent;border:none;padding:0;border-radius:0;
     box-shadow:none;cursor:pointer;
   }
   .video-list .card:active{transform:scale(.985)}
-  .video-list .video-thumb{border-radius:12px}
+  .video-list .video-thumb{width:100%;border-radius:12px}
   .video-list .card--row .tag-chips{display:none}
 
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}

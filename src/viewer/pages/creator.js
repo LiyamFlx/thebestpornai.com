@@ -32,7 +32,7 @@ export function renderCreatorPage(){
   const intro = star ? resolveIntro(c, videos) : null;
   const shorts = videos.filter(v => v.orientation === "vertical" && v.role !== "intro");
   const longform = videos.filter(v => v.orientation !== "vertical" || v.role === "intro");
-  const top5 = [...videos].sort((a,b)=>(b.likes*1.2+b.views*.01)-(a.likes*1.2+a.views*.01)).slice(0,5);
+  const top5 = videos.toSorted((a,b)=>(b.likes*1.2+b.views*.01)-(a.likes*1.2+a.views*.01)).slice(0,5);
   const initials = esc((c.name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase());
 
   // Banner: explicit profile art → intro poster → best video thumb → gradient

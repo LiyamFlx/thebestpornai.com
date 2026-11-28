@@ -289,7 +289,7 @@ function hydrateWindow(container, active){
         vid.removeAttribute("src");
         try{ vid.load(); }catch(_){}
       }
-      shell.innerHTML = "";
+      shell.replaceChildren();
     }
     _hydrated.delete(idx);
   }

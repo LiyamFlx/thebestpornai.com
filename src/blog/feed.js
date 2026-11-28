@@ -24,7 +24,7 @@ let loadingMore = false;
 let searchDebounceTimer = null;
 
 // Newest first for filters/search. Hub order can pin the featured generators guide.
-const sorted = [...POSTS].sort((a, b) => new Date(b.date) - new Date(a.date));
+const sorted = POSTS.toSorted((a, b) => new Date(b.date) - new Date(a.date));
 const featured = getFeaturedPost(sorted);
 const rest = postsForHub(sorted).filter((p) => p.slug !== featured?.slug);
 
@@ -85,7 +85,7 @@ function renderHero() {
 
   if (!heroIsVisible()) {
     el.hidden = true;
-    el.innerHTML = "";
+    el.replaceChildren();
     return;
   }
 
@@ -232,7 +232,7 @@ function initMobileDock() {
   filterBtn?.addEventListener("click", () => {
     if (!dialog) return;
     if (host) {
-      host.innerHTML = "";
+      host.replaceChildren();
       document.querySelectorAll("#blog-pillnav .blog-pill").forEach((btn) => {
         host.appendChild(btn.cloneNode(true));
       });

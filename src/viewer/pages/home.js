@@ -249,7 +249,7 @@ function movieCard(m){
 }
 
 function pornstarsFilterBody(){
-  const stars = pornstars().slice().sort((a, b) => (b.subs || 0) - (a.subs || 0));
+  const stars = pornstars().toSorted((a, b) => (b.subs || 0) - (a.subs || 0));
   if(!stars.length){
     return emptyState("No pornstars yet. Check back soon.", POPULAR_TAGS.slice(0, 6), { emoji: "⭐" });
   }
@@ -313,7 +313,7 @@ function topCreatorsRow(){
 }
 
 function pornstarsRow(){
-  const stars = pornstars().slice().sort((a, b) => (b.subs || 0) - (a.subs || 0)).slice(0, 12);
+  const stars = pornstars().toSorted((a, b) => (b.subs || 0) - (a.subs || 0)).slice(0, 12);
   if(!stars.length) return "";
   return `
     <div class="row-heading-wrap">

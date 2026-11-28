@@ -99,7 +99,7 @@ export const pornstars = () =>
 /* trending / byCat return cached arrays — callers must NOT mutate them in place
    (e.g. .sort()). pubVideos() above is likewise shared; home.js clones with
    .slice() before sorting. */
-export const trending = ()=> { _ensure(); return _trending || (_trending = pubVideos().slice().sort((a,b)=> (b.likes*1.2+b.views*0.01) - (a.likes*1.2+a.views*0.01))); };
+export const trending = ()=> { _ensure(); return _trending || (_trending = pubVideos().toSorted((a,b)=> (b.likes*1.2+b.views*0.01) - (a.likes*1.2+a.views*0.01))); };
 export const byCat = (c)=> { _ensure(); let r = _byCat.get(c); if(!r){ r = pubVideos().filter(v=>v.category===c); _byCat.set(c, r); } return r; };
 
 // byId-desc / byViews-desc / byUploaded-desc: same memoization pattern as
@@ -107,13 +107,13 @@ export const byCat = (c)=> { _ensure(); let r = _byCat.get(c); if(!r){ r = pubVi
 // per home render (these three back the homepage's Fresh/Trending/Recently
 // Uploaded rows, which previously re-sorted the whole public catalog on
 // every render() call, including every nav-bar click).
-export const byIdDesc = ()=> { _ensure(); return _byIdDesc || (_byIdDesc = pubVideos().slice().sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0))); };
+export const byIdDesc = ()=> { _ensure(); return _byIdDesc || (_byIdDesc = pubVideos().toSorted((a,b)=>(Number(b.id)||0)-(Number(a.id)||0))); };
 /* Fresh Uploads: newest catalog ids, including vertical clips. pubVideos()
    keeps Shorts off the landscape rows, which hid the latest portrait uploads
    from this row even though openVideo() already routes them to Shorts. */
-export const newestUploads = ()=> { _ensure(); return _newest || (_newest = searchableVideos().slice().sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0))); };
-export const byViewsDesc = ()=> { _ensure(); return _byViewsDesc || (_byViewsDesc = pubVideos().slice().sort((a,b)=>b.views-a.views)); };
-export const byUploadedDesc = ()=> { _ensure(); return _byUploadedDesc || (_byUploadedDesc = pubVideos().slice().sort((a,b)=>(b.uploaded||"").localeCompare(a.uploaded||""))); };
+export const newestUploads = ()=> { _ensure(); return _newest || (_newest = searchableVideos().toSorted((a,b)=>(Number(b.id)||0)-(Number(a.id)||0))); };
+export const byViewsDesc = ()=> { _ensure(); return _byViewsDesc || (_byViewsDesc = pubVideos().toSorted((a,b)=>b.views-a.views)); };
+export const byUploadedDesc = ()=> { _ensure(); return _byUploadedDesc || (_byUploadedDesc = pubVideos().toSorted((a,b)=>(b.uploaded||"").localeCompare(a.uploaded||""))); };
 
 /* Broader category match for the filter bar: a video matches a category if its
    primary category, its categories[] list, OR its tags contain the term
