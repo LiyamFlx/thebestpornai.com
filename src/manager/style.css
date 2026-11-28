@@ -1,5 +1,10 @@
 /* Layout */
+:root{color-scheme:dark}
 .app{display:flex;height:100vh}
+.search:focus-visible,.fld:focus-visible,.ms-input:focus-visible,
+.nav button:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--accent2);outline-offset:2px;
+}
 .sidebar{
   width:240px;
   background:var(--surface);

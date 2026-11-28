@@ -1918,7 +1918,7 @@ iframe.player{object-fit:contain}
   .video-list .video-thumb{width:100%;border-radius:12px}
   .video-list .card--row .tag-chips{display:none}
 
-  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .grid > .card{contain-intrinsic-size:auto 200px}
   .grid .card{
     padding:0;overflow:hidden;border-radius:10px;
